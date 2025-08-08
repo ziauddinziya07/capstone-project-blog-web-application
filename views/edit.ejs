@@ -1,0 +1,43 @@
+<%- include('partials/header.ejs') %>
+
+<div class="card-header text-center">
+  <h3>Capstone Project - Blog Web Application</h3>
+</div>
+
+<div class="card-body">
+  <div class="card-title mb-4">
+    <h4>Edit Story</h4>
+  </div>
+
+  <form action="/submit/<%= storyNumber %>" method="post">
+    <div class="mb-3">
+      <label for="tite" class="form-label">Enter Story Title</label>
+      <input
+        type="text"
+        class="form-control"
+        id="tite"
+        name="title"
+        placeholder="Enter Story Title"
+        value="<%= story.storyTitle %>"
+      />
+    </div>
+    <div class="mb-3">
+      <label for="content" class="form-label">Enter Story Content</label>
+      <textarea
+        class="form-control"
+        id="content"
+        rows="3"
+        name="content"
+        placeholder="Enter Story Content"
+      >
+<%= story.storyContent %></textarea
+      >
+    </div>
+
+    <div class="text-center">
+      <input class="btn btn-primary" type="submit" value="Submit Changes" />
+    </div>
+  </form>
+</div>
+
+<%- include('partials/footer.ejs') %>
